@@ -1,0 +1,10 @@
+node_modules/
+dist/
+data/
+.env
+.env.*
+!.env.example
+flutter_app/.dart_tool/
+flutter_app/build/
+flutter_app/android/local.properties
+flutter_app/.flutter-plugins-dependencies

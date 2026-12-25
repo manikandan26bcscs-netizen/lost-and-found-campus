@@ -1,0 +1,43 @@
+{
+  "name": "campus-find",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm:server:dev\" \"vite --host 127.0.0.1 --strictPort\"",
+    "server:dev": "node --watch server/index.js",
+    "build": "vite build",
+    "start": "node server/start.js",
+    "preview": "vite preview",
+    "android:add": "cap add android",
+    "android:sync": "npm run build && cap sync android",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
+    "@supabase/supabase-js": "^2.121.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "dotenv": "^18.0.10",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "file-type": "^22.4.0",
+    "helmet": "^8.1.0",
+    "multer": "^2.5.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^6.0.7"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11",
+    "concurrently": "^9.1.2"
+  },
+  "overrides": {
+    "@capacitor/cli": {
+      "tar": "^8.2.1"
+    }
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

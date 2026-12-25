@@ -76,34 +76,37 @@ void main() {
       },
     );
 
-    test('uploads photos as image content with the API origin', () async {
-      http.Request? sentRequest;
-      final client = ApiClient(
-        readCookie: () async => 'campus_find_session=token',
-        client: MockClient((request) async {
-          sentRequest = request;
-          return http.Response(
-            '{"report":{"id":1}}',
-            201,
-            headers: {'content-type': 'application/json'},
-          );
-        }),
-      );
+    test(
+      'uploads photos as multipart image content without a fake origin',
+      () async {
+        http.Request? sentRequest;
+        final client = ApiClient(
+          readCookie: () async => 'campus_find_session=token',
+          client: MockClient((request) async {
+            sentRequest = request;
+            return http.Response(
+              '{"report":{"id":1}}',
+              201,
+              headers: {'content-type': 'application/json'},
+            );
+          }),
+        );
 
-      await client.createReport(
-        {'itemName': 'Blue notebook'},
-        photoBytes: Uint8List.fromList([0x89, 0x50, 0x4e, 0x47]),
-        photoName: 'notebook.png',
-      );
+        await client.createReport(
+          {'itemName': 'Blue notebook'},
+          photoBytes: Uint8List.fromList([0x89, 0x50, 0x4e, 0x47]),
+          photoName: 'notebook.png',
+        );
 
-      expect(sentRequest?.headers['Origin'], 'http://127.0.0.1:5173');
-      expect(
-        sentRequest?.headers['content-type'],
-        startsWith('multipart/form-data;'),
-      );
-      final body = latin1.decode(sentRequest!.bodyBytes);
-      expect(body, contains('name="photo"; filename="notebook.png"'));
-      expect(body, contains('content-type: image/png'));
-    });
+        expect(sentRequest?.headers.containsKey('Origin'), isFalse);
+        expect(
+          sentRequest?.headers['content-type'],
+          startsWith('multipart/form-data;'),
+        );
+        final body = latin1.decode(sentRequest!.bodyBytes);
+        expect(body, contains('name="photo"; filename="notebook.png"'));
+        expect(body, contains('content-type: image/png'));
+      },
+    );
   });
 }

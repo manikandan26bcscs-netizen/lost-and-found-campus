@@ -22,6 +22,7 @@ class ApiClient {
 
   static const _cookieKey = 'campus_find_session_cookie';
   static const _configuredUrl = String.fromEnvironment('API_BASE_URL');
+  static const _requestTimeout = Duration(seconds: 15);
 
   final http.Client _client;
   final FlutterSecureStorage _storage;
@@ -45,11 +46,7 @@ class ApiClient {
   Uri _uri(String path) => baseUri.resolve(path);
 
   Map<String, String> _headers({bool json = false}) {
-    final isLocalDevelopment = !kIsWeb && baseUri.scheme == 'http';
-    final headers = <String, String>{
-      'Accept': 'application/json',
-      'Origin': isLocalDevelopment ? 'http://127.0.0.1:5173' : baseUri.origin,
-    };
+    final headers = <String, String>{'Accept': 'application/json'};
     if (json) headers['Content-Type'] = 'application/json';
     if (_cookie case final cookie? when cookie.isNotEmpty) {
       headers['Cookie'] = cookie;
@@ -58,7 +55,9 @@ class ApiClient {
   }
 
   Future<Map<String, dynamic>> getJson(String path) async {
-    final response = await _client.get(_uri(path), headers: _headers());
+    final response = await _client
+        .get(_uri(path), headers: _headers())
+        .timeout(_requestTimeout);
     await _saveCookies(response);
     return _decode(response);
   }
@@ -67,11 +66,9 @@ class ApiClient {
     String path,
     Map<String, dynamic> body,
   ) async {
-    final response = await _client.post(
-      _uri(path),
-      headers: _headers(json: true),
-      body: jsonEncode(body),
-    );
+    final response = await _client
+        .post(_uri(path), headers: _headers(json: true), body: jsonEncode(body))
+        .timeout(_requestTimeout);
     await _saveCookies(response);
     return _decode(response);
   }
@@ -80,21 +77,21 @@ class ApiClient {
     String path,
     Map<String, dynamic> body,
   ) async {
-    final response = await _client.patch(
-      _uri(path),
-      headers: _headers(json: true),
-      body: jsonEncode(body),
-    );
+    final response = await _client
+        .patch(
+          _uri(path),
+          headers: _headers(json: true),
+          body: jsonEncode(body),
+        )
+        .timeout(_requestTimeout);
     await _saveCookies(response);
     return _decode(response);
   }
 
   Future<void> delete(String path) async {
-    final response = await _client.delete(
-      _uri(path),
-      headers: _headers(json: true),
-      body: '{}',
-    );
+    final response = await _client
+        .delete(_uri(path), headers: _headers(json: true), body: '{}')
+        .timeout(_requestTimeout);
     await _saveCookies(response);
     _ensureSuccess(response);
   }
@@ -125,14 +122,16 @@ class ApiClient {
       );
     }
     final response = await http.Response.fromStream(
-      await _client.send(request),
-    );
+      await _client.send(request).timeout(_requestTimeout),
+    ).timeout(_requestTimeout);
     await _saveCookies(response);
     return _decode(response);
   }
 
   Future<Uint8List> getBytes(String path) async {
-    final response = await _client.get(_uri(path), headers: _headers());
+    final response = await _client
+        .get(_uri(path), headers: _headers())
+        .timeout(_requestTimeout);
     await _saveCookies(response);
     _ensureSuccess(response);
     return response.bodyBytes;
@@ -140,11 +139,13 @@ class ApiClient {
 
   Future<void> logout() async {
     try {
-      final response = await _client.post(
-        _uri('/api/auth/logout'),
-        headers: _headers(json: true),
-        body: '{}',
-      );
+      final response = await _client
+          .post(
+            _uri('/api/auth/logout'),
+            headers: _headers(json: true),
+            body: '{}',
+          )
+          .timeout(_requestTimeout);
       _ensureSuccess(response);
     } finally {
       _cookie = null;

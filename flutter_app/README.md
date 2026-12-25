@@ -1,55 +1,52 @@
-# Campus Find Flutter client
+# Campus Find Flutter app
 
-This Flutter/Dart app is a separate native client for the Campus Find Express API. It does not replace the React web app or connect directly to Supabase.
+This is the native Flutter client. It talks to the Python standard-library API
+in `..\python_server\campus_find_api.py`; Node.js, npm, Supabase credentials, and
+extra Python packages are not required for local use.
 
-## Requirements
+## Start
 
-- Flutter stable and Dart from the Flutter SDK
-- Android Studio, Android SDK, and a JDK (JDK 17 recommended) for Android builds
-- The Campus Find API running on the development machine or deployed over HTTPS
-
-## Run on the Android emulator
-
-From the repository root, start the API so the emulator can reach the host:
+First run the API from the project root:
 
 ```powershell
-$env:HOST = "0.0.0.0"
-npm.cmd run server:dev
+py -3 python_server\campus_find_api.py
 ```
 
-In another terminal:
+Then open another PowerShell terminal:
 
 ```powershell
 Set-Location .\flutter_app
 flutter pub get
-flutter run -d android --dart-define=API_BASE_URL=http://10.0.2.2:3001
+flutter run -d <device-id>
 ```
 
-Use the development computer's LAN IP instead of `10.0.2.2` for a physical device. Allow inbound connections to port 3001 through the local firewall. Android debug mode permits cleartext only to support this local development setup.
+The default Android API address is `http://10.0.2.2:3001`, which routes from a
+standard Android emulator to the development computer. Keep the Python API
+running while using the app.
 
-## Use Supabase
+For a physical phone on the same Wi-Fi, use the computer's current LAN IP and
+allow inbound TCP port `3001` through Windows Firewall:
 
-Set `SUPABASE_URL` and `SUPABASE_ANON_KEY` in the server's root `.env` file and apply `supabase/schema.sql` as documented in the root README. Flutter uses the server API, so Supabase credentials must not be added to this client.
+```powershell
+flutter run -d <device-id> --dart-define=API_BASE_URL=http://192.168.1.20:3001
+```
 
-## Test and build
+Replace the sample address with the computer's IPv4 address from `ipconfig`.
+The API listens on all local network interfaces for emulator/phone access. Use
+this HTTP setup only on a trusted development network; it is not a production
+deployment.
+
+Set `CAMPUS_FIND_ADMIN_EMAILS` in the API terminal before starting the server
+to allow registration of an administrator account. See the root `README.md`
+for the complete setup and APK build instructions.
+
+## Checks
 
 ```powershell
 flutter analyze
 flutter test
-flutter build apk --release --dart-define=API_BASE_URL=https://find.example.edu
+flutter build apk --debug
 ```
 
-Use the deployed HTTPS API origin for a release build. Configure Android signing before distributing an APK/AAB. Android build and device execution require a working JDK and Android SDK.
-
-## Features
-
-- Student registration, login, session restore, and logout
-- Dashboard counts and recent reports
-- Item report creation with image validation, preview, and upload
-- Search, category and Lost/Found filters, and newest/oldest sorting
-- Item details, claim requests and reporter/admin claim decisions
-- Private contact requests and accepted in-app messages
-- Notifications and unread count
-- Student profile editing and administrator report/account tools
-
-The API host can be overridden with `--dart-define=API_BASE_URL=...`. If omitted, the Android emulator address defaults to `http://10.0.2.2:3001`.
+For a physical device, pass its reachable API address to the build with
+`--dart-define=API_BASE_URL=http://<computer-ip>:3001`.

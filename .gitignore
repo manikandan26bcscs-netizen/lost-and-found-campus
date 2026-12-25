@@ -1,6 +1,9 @@
 node_modules/
 dist/
 data/
+python_server/__pycache__/
+python_server/.venv/
+.venv/
 .env
 .env.*
 !.env.example

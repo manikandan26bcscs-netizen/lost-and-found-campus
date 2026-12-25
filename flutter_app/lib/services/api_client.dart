@@ -34,9 +34,9 @@ class ApiClient {
     final configured = _configuredUrl.trim();
     if (configured.isNotEmpty) return Uri.parse(configured);
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
-      return Uri.parse('http://10.0.2.2:3001');
+      return Uri.parse('http://10.0.2.2:3002');
     }
-    return Uri.parse('http://127.0.0.1:3001');
+    return Uri.parse('http://127.0.0.1:3002');
   }
 
   Future<void> restoreSession() async {

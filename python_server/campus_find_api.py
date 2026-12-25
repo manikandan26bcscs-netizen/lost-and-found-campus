@@ -1389,7 +1389,7 @@ def image_mime(contents: bytes) -> str | None:
 def serve() -> None:
     initialize_database()
     host = os.environ.get("HOST", "0.0.0.0")
-    port = int(os.environ.get("PORT", "3001"))
+    port = int(os.environ.get("PORT", "3002"))
     server = ThreadingHTTPServer((host, port), CampusFindHandler)
     print(
         f"Campus Find Python API listening on http://{host}:{port} "

@@ -20,15 +20,15 @@ flutter pub get
 flutter run -d <device-id>
 ```
 
-The default Android API address is `http://10.0.2.2:3001`, which routes from a
+The default Android API address is `http://10.0.2.2:3002`, which routes from a
 standard Android emulator to the development computer. Keep the Python API
 running while using the app.
 
 For a physical phone on the same Wi-Fi, use the computer's current LAN IP and
-allow inbound TCP port `3001` through Windows Firewall:
+allow inbound TCP port `3002` through Windows Firewall:
 
 ```powershell
-flutter run -d <device-id> --dart-define=API_BASE_URL=http://192.168.1.20:3001
+flutter run -d <device-id> --dart-define=API_BASE_URL=http://192.168.1.20:3002
 ```
 
 Replace the sample address with the computer's IPv4 address from `ipconfig`.
@@ -49,4 +49,4 @@ flutter build apk --debug
 ```
 
 For a physical device, pass its reachable API address to the build with
-`--dart-define=API_BASE_URL=http://<computer-ip>:3001`.
+`--dart-define=API_BASE_URL=http://<computer-ip>:3002`.

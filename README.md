@@ -25,7 +25,7 @@ If `py` is not available, use:
 python python_server\campus_find_api.py
 ```
 
-The API listens on port `3001` and creates `data\campus-find.sqlite` plus
+The API listens on port `3002` and creates `data\campus-find.sqlite` plus
 `data\uploads\` on first start. Leave this terminal open while using the app.
 This local demo stores all users and records on this computer.
 
@@ -53,15 +53,15 @@ flutter run -d <device-id>
 ```
 
 For a standard Android emulator, the app connects to the API at
-`http://10.0.2.2:3001` by default. The emulator must be running while the Python
+`http://10.0.2.2:3002` by default. The emulator must be running while the Python
 API is running.
 
 For a physical phone, connect the phone and computer to the same trusted Wi-Fi,
-allow inbound TCP port `3001` in Windows Firewall, and substitute the computer's
+allow inbound TCP port `3002` in Windows Firewall, and substitute the computer's
 current LAN IP:
 
 ```powershell
-flutter run -d <device-id> --dart-define=API_BASE_URL=http://192.168.1.20:3001
+flutter run -d <device-id> --dart-define=API_BASE_URL=http://192.168.1.20:3002
 ```
 
 Replace `192.168.1.20` with the computer's actual IPv4 address from `ipconfig`.
@@ -77,7 +77,7 @@ Set-Location .\flutter_app
 flutter pub get
 flutter analyze
 flutter test
-flutter build apk --debug --dart-define=API_BASE_URL=http://10.0.2.2:3001
+flutter build apk --debug --dart-define=API_BASE_URL=http://10.0.2.2:3002
 ```
 
 This builds an APK for ARM and x86-64 Android devices. The APK is generated
